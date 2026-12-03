@@ -1,0 +1,45 @@
+{
+  "name": "saudi-dev-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that gives AI agents Saudi-specific developer tools (IBAN, VAT, Hijri dates, business days)",
+  "type": "module",
+  "bin": {
+    "saudi-dev-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "test": "tsx --test test/*.test.ts",
+    "inspect": "npx @modelcontextprotocol/inspector tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "saudi",
+    "iban",
+    "vat",
+    "hijri"
+  ],
+  "author": "Saad Mohammed Noman",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
